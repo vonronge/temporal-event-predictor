@@ -1,0 +1,150 @@
+{
+  "benchmark": "SynthFleet-72",
+  "n_sites": 72,
+  "n_weeks": 340,
+  "n_stocked_site_weeks": 18426,
+  "n_holdout_2026_onsets": 109,
+  "n_holdout_2026_calm": 1084,
+  "runtime_seconds": 19.19,
+  "tep_audit_validation": {
+    "n_leaky_cols_planted": 6,
+    "n_leaky_cols_caught": 6,
+    "caught_columns": [
+      "p1_stock_denom_t",
+      "p2_sched_tx_wk_t",
+      "p2_sched_closeout_peek",
+      "p3_legacy_sst_wk_t",
+      "p3_legacy_prcp_wk_t",
+      "planted_5pct_stock_blend"
+    ],
+    "false_positives_on_clean_cols": 0,
+    "n_clean_cols_verified": 43
+  },
+  "collection_lag_physics": {
+    "normal_calm_onset_pct": 4.88,
+    "zero_mort_onset_pct": 25.24,
+    "zero_mort_gale_onset_pct": 26.08,
+    "gale_skip_lift_x": 5.34
+  },
+  "holdout_2026_models": {
+    "Persistence_Unmasked_AllSpikes": {
+      "all_spikes_caught": 130,
+      "all_spikes_total": 239,
+      "all_spikes_recall_pct": 54.4
+    },
+    "Persistence_Onset_Masked": {
+      "prior5fa_caught": 2,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 1.8,
+      "realized_fa": 52,
+      "n_calm": 1084,
+      "realized_fa_pct": 4.8,
+      "matched5fa_caught": 2,
+      "matched5fa_recall_pct": 1.8,
+      "pauc_01_10": 0.02
+    },
+    "PreAudit_Leaky_GBDT_P1_P4": {
+      "prior5fa_caught": 75,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 68.8,
+      "realized_fa": 55,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.07,
+      "matched5fa_caught": 75,
+      "matched5fa_recall_pct": 68.8,
+      "pauc_01_10": 0.666
+    },
+    "Clean_Tabular_Floor_W1": {
+      "prior5fa_caught": 28,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 25.7,
+      "realized_fa": 60,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.54,
+      "matched5fa_caught": 22,
+      "matched5fa_recall_pct": 20.2,
+      "pauc_01_10": 0.212
+    },
+    "Clean_ST_Panel_GBDT_W16_B1_F14": {
+      "prior5fa_caught": 37,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 33.9,
+      "realized_fa": 61,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.63,
+      "matched5fa_caught": 33,
+      "matched5fa_recall_pct": 30.3,
+      "pauc_01_10": 0.296
+    },
+    "Ablation_ZeroImputed_NoNaN": {
+      "prior5fa_caught": 34,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 31.2,
+      "realized_fa": 62,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.72,
+      "matched5fa_caught": 29,
+      "matched5fa_recall_pct": 26.6,
+      "pauc_01_10": 0.276
+    },
+    "Ablation_CatBoost_Oblivious": {
+      "prior5fa_caught": 36,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 33.0,
+      "realized_fa": 60,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.54,
+      "matched5fa_caught": 33,
+      "matched5fa_recall_pct": 30.3,
+      "pauc_01_10": 0.301
+    },
+    "Control_Spatial_Permutation_F14": {
+      "prior5fa_caught": 31,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 28.4,
+      "realized_fa": 58,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.35,
+      "matched5fa_caught": 31,
+      "matched5fa_recall_pct": 28.4,
+      "pauc_01_10": 0.294
+    },
+    "Control_Oracle_WeekT_Weather": {
+      "prior5fa_caught": 39,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 35.8,
+      "realized_fa": 61,
+      "n_calm": 1084,
+      "realized_fa_pct": 5.63,
+      "matched5fa_caught": 33,
+      "matched5fa_recall_pct": 30.3,
+      "pauc_01_10": 0.3
+    },
+    "Neural_Crippled_P7": {
+      "prior5fa_caught": 16,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 14.7,
+      "realized_fa": 272,
+      "n_calm": 1084,
+      "realized_fa_pct": 25.09,
+      "matched5fa_caught": 2,
+      "matched5fa_recall_pct": 1.8,
+      "pauc_01_10": 0.032,
+      "holdout_wape": 0.862,
+      "ode_grad_norm_step0": 0.0
+    },
+    "Neural_BugFixed_RK2_Seq": {
+      "prior5fa_caught": 35,
+      "total_onsets": 109,
+      "prior5fa_recall_pct": 32.1,
+      "realized_fa": 72,
+      "n_calm": 1084,
+      "realized_fa_pct": 6.64,
+      "matched5fa_caught": 30,
+      "matched5fa_recall_pct": 27.5,
+      "pauc_01_10": 0.296,
+      "holdout_wape": 0.815,
+      "ode_grad_norm_step0": 0.056186
+    }
+  }
+}
