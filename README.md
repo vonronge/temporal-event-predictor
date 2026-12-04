@@ -3,7 +3,8 @@
 Programmatic decision-time filtration verification (`TEP-Audit`) and open-source 72-unit spatiotemporal early-warning benchmark (`SynthFleet-72`), accompanying the `cs.LG` paper:
 
 > **Automated Machine Learning for Time-Series Early Warning Systems: Separating Signal from Mirage Alarms**  
-> Frederick von Rönge (2026)
+> Frederick von Rönge (2026)  
+> arXiv: [2612.02739](https://arxiv.org/abs/2612.02739) | DOI: [10.48550/arXiv.2612.02739](https://doi.org/10.48550/arXiv.2612.02739) | ORCID: [0009-0001-5768-2140](https://orcid.org/0009-0001-5768-2140)
 
 ## Overview
 
@@ -21,6 +22,18 @@ Chronological train-test splits (`t <= t_split` vs. `t > t_split`) do not preven
 ```bash
 pip install numpy pandas scikit-learn xgboost lightgbm catboost torch
 python synthfleet_benchmark.py
+```
+
+## Citation
+
+```bibtex
+@article{vonronge2026mirage,
+  title   = {Automated Machine Learning for Time-Series Early Warning Systems: Separating Signal from Mirage Alarms},
+  author  = {von R{\"o}nge, Frederick},
+  journal = {arXiv preprint arXiv:2612.02739},
+  doi     = {10.48550/arXiv.2612.02739},
+  year    = {2026}
+}
 ```
 
 ## License
